@@ -610,7 +610,7 @@ def ensure_ready():
         t0 = _time.time()
         print("GRIDWATCH AI backend starting ...")
         print("  loading model     : %s" % os.path.join(MODEL_DIR, "isolation_forest_best.pkl"))
-        prefill_history()
+        prefill_history(fast=os.environ.get("VERCEL") == "1")
         _ready[0] = True
         print("  history ready     : %d x 5s points, %d x 5min points (%.1fs)"
               % (len(hist_5s), len(hist_5m), _time.time() - t0))
@@ -627,7 +627,7 @@ def _hist_point(reading, score, status, load_frac):
     )
 
 
-def prefill_history():
+def prefill_history(fast=False):
     """Generate 30 d of 5-minute history (with a few scheduled events) then
     6 h of 5-second history, warming up the predictor with normal data."""
     # ---- 30-day 5-min series with scheduled events ----------------------
@@ -648,7 +648,7 @@ def prefill_history():
     pi = 0
     step = 300.0
     batch = []
-    for i in range(8640):
+    for i in range(288 if fast else 8640):   # fast boot: 1 day of 5-min data
         mins = i * 5
         if pi < len(plan) and mins >= plan[pi][0]:
             _, scen, dur = plan[pi]
@@ -668,7 +668,7 @@ def prefill_history():
     # ---- 6-hour 5-second series (clean normal warm-up) ------------------
     gen2 = TelemetryEngine(start_time=datetime.now() - timedelta(hours=6), seed=5)
     batch = []
-    for _ in range(4320):
+    for _ in range(720 if fast else 4320):   # fast boot: 1 h of 5-s data
         batch.append(gen2.step(dt=5.0))
         if len(batch) >= 500:
             for r, res in zip(batch, predictor.feed_batch(batch)):
