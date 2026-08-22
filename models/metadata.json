@@ -1,0 +1,137 @@
+{
+  "project": "IoT & AI Smart Distribution Transformer Monitoring & Power Theft Detection",
+  "model": "IsolationForest",
+  "version": "v1.0.0",
+  "trained_at": "2026-08-08T19:26:17.217075+00:00",
+  "dataset": {
+    "synthetic": true,
+    "n_days": 60,
+    "sample_interval_s": 5.0,
+    "consumers": 10,
+    "rated_load_A": 90.0,
+    "rows_total": 1036800,
+    "train_rows": 200000,
+    "test_rows": 120000,
+    "anomaly_rate_test": 0.17474166666666666,
+    "sources": [
+      "physics-based simulation: load profiles, thermal model, voltage regulation, oil cooling, per-sensor noise models"
+    ]
+  },
+  "hyperparameters": {
+    "bootstrap": false,
+    "contamination": 0.02,
+    "max_features": 1.0,
+    "max_samples": 256,
+    "n_estimators": 300,
+    "n_jobs": -1,
+    "random_state": 42,
+    "verbose": 0,
+    "warm_start": false
+  },
+  "metrics": {
+    "precision": 0.8965332380271622,
+    "recall": 0.7177738566455244,
+    "f1": 0.7972561379346876,
+    "balanced_acc": 0.8501169472057382,
+    "roc_auc": 0.9419646256338567,
+    "FPR": 0.017539962234047926,
+    "FNR": 0.28222614335447566
+  },
+  "features": [
+    "consumer_current_total",
+    "transformer_current",
+    "current_balance",
+    "voltage",
+    "frequency",
+    "power_factor",
+    "ambient_temperature",
+    "winding_temperature",
+    "oil_level_percent",
+    "oil_sensor_distance_cm",
+    "active_power",
+    "apparent_power",
+    "reactive_power",
+    "load_percent",
+    "temperature_rise",
+    "delta_transformer_current",
+    "delta_voltage",
+    "delta_winding_temperature",
+    "delta_oil_level",
+    "delta_current_balance",
+    "transformer_current_rolling_mean_12",
+    "transformer_current_rolling_std_12",
+    "transformer_current_rolling_mean_180",
+    "transformer_current_rolling_std_180",
+    "consumer_current_total_rolling_mean_12",
+    "consumer_current_total_rolling_std_12",
+    "consumer_current_total_rolling_mean_180",
+    "consumer_current_total_rolling_std_180",
+    "voltage_rolling_mean_12",
+    "voltage_rolling_std_12",
+    "voltage_rolling_mean_180",
+    "voltage_rolling_std_180",
+    "winding_temperature_rolling_mean_12",
+    "winding_temperature_rolling_std_12",
+    "winding_temperature_rolling_mean_180",
+    "winding_temperature_rolling_std_180",
+    "current_balance_rolling_mean_12",
+    "current_balance_rolling_std_12",
+    "current_balance_rolling_mean_180",
+    "current_balance_rolling_std_180",
+    "transformer_current_ema",
+    "winding_temperature_ema",
+    "transformer_current_lag_1",
+    "transformer_current_lag_6",
+    "transformer_current_lag_12",
+    "voltage_lag_1",
+    "winding_temperature_lag_1",
+    "current_balance_lag_1",
+    "transformer_current_day_average"
+  ],
+  "sensor_specs": {
+    "ZMPT101B": {
+      "range": [
+        0,
+        250
+      ],
+      "accuracy_pct": 1.0,
+      "noise_sigma": 0.8,
+      "resolution": 0.1
+    },
+    "SCT013": {
+      "range": [
+        0,
+        100
+      ],
+      "accuracy_pct": 1.5,
+      "noise_sigma": 0.25,
+      "resolution": 0.05
+    },
+    "DS18B20": {
+      "range": [
+        -55,
+        125
+      ],
+      "accuracy_pct": 0.5,
+      "noise_sigma": 0.06,
+      "resolution": 0.0625
+    },
+    "HCSR04": {
+      "range": [
+        2,
+        400
+      ],
+      "accuracy_pct": 1.0,
+      "noise_sigma": 0.4,
+      "resolution": 0.3
+    }
+  },
+  "contamination": 0.05,
+  "saved_models": {
+    "Isolation Forest": "models/isolation_forest.pkl",
+    "Local Outlier Factor": "models/local_outlier_factor.pkl",
+    "One-Class SVM": "models/one_class_svm.pkl",
+    "DBSCAN": "models/dbscan.pkl"
+  },
+  "notes": "Trained on synthetic normal-operation data. Replace with real sensor data and retrain (Phase 15) - no pipeline redesign required."
+}
